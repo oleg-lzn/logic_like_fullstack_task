@@ -14,7 +14,7 @@ cd backend
 npm install
 
 # Frontend
-cd ../frontend
+cd frontend
 npm install
 ```
 
@@ -29,11 +29,6 @@ brew install postgresql
 brew services start postgresql
 createdb logic_like_db
 ```
-
-**Windows/Linux:**
-
-1. Скачайте PostgreSQL с [официального сайта](https://www.postgresql.org/download/)
-2. Создайте базу данных `logic_like_db`
 
 #### Настройка переменных окружения
 
@@ -54,9 +49,12 @@ VITE_API_URL=http://localhost:3006
 ```bash
 cd backend
 npx prisma generate
-npx prisma migrate deploy
-npx prisma db seed
+npx prisma migrate dev --name init
+npx ts-node prisma/seed.ts
 ```
+
+psql -U postgres -d logic_like_db - так заходить в бд
+npx ts-node prisma/seed.ts так сидить базу данных из файла seed.ts
 
 ### 3. Запуск приложения
 
@@ -148,9 +146,4 @@ npx prisma studio
 # Сброс базы данных
 npx prisma migrate reset
 npx prisma db seed
-```
-
-```
-
-Теперь README файл создан в корне проекта `/Users/oleg/Desktop/Learning_Coding/coding_practice/logic_like_assignment/README.md`. Вы можете его найти в корневой папке проекта рядом с папками `backend` и `frontend`.
 ```
