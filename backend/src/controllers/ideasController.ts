@@ -16,16 +16,12 @@ export const getIdeasWithVotes = async (req, res) => {
     include: { votes: true },
   });
 
-  if (ideas.length === 0) {
-    console.log("No ideas with votes for now");
-    return res.status(204).json({ message: "No ideas with votes for now" });
-  }
-
-  res.json(
+  return res.status(200).json(
     ideas.map((idea) => ({
       id: idea.id,
       title: idea.title,
       content: idea.content,
+      createdAt: idea.createdAt,
       votes: idea.votes.length,
     }))
   );

@@ -4,7 +4,10 @@ import getClientIp from "../utils/getClientIp";
 
 export const voteForIdea = async (req, res) => {
   const ideaId = req.params.id;
-  const ip = getClientIp(req);
+  // действующий ip пользолвателя
+  // const ip = getClientIp(req);
+  // рандомный ip для тестирования сортировки. Закомментить верхний, раскомментить нижний для тестирования
+  const ip = `${getClientIp(req)}-${Date.now()}-${Math.random()}`;
 
   try {
     const votesCount = await prisma.vote.findMany({ where: { ip } });
