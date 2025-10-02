@@ -61,34 +61,42 @@ function App() {
   return (
     <div className="app">
       <h1>Блестящие и умные идеи</h1>
-      <table>
-        <thead>
-          <tr>
-            <th>Название</th>
-            <th>Содержание</th>
-            <th>Создано в</th>
-            <th>Голоса</th>
-            <th>Голосовать!</th>
-          </tr>
-        </thead>
-        <tbody>
-          {sortedIdeas.map(({ id, title, content, createdAt, votes }) => (
-            <tr key={id}>
-              <td>{title}</td>
-              <td>{content}</td>
-              <td>
-                {format(new Date(createdAt), "dd MMMM yyyy, HH:mm", {
-                  locale: ru,
-                })}
-              </td>
-              <td>{votes}</td>
-              <td>
-                <button onClick={() => handleVote(id)}>Голосовать!</button>
-              </td>
+      {ideas.length > 0 ? (
+        <table>
+          <thead>
+            <tr>
+              <th>Название</th>
+              <th>Содержание</th>
+              <th>Создано в</th>
+              <th>Голоса</th>
+              <th>Голосовать!</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {sortedIdeas.map(({ id, title, content, createdAt, votes }) => (
+              <tr key={id}>
+                <td>{title}</td>
+                <td>{content}</td>
+                <td>
+                  {format(new Date(createdAt), "dd MMMM yyyy, HH:mm", {
+                    locale: ru,
+                  })}
+                </td>
+                <td>{votes}</td>
+                <td>
+                  <button onClick={() => handleVote(id)}>Голосовать!</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <p>
+          {" "}
+          У вас совсем нет идей! Разверните бэкенд, базу данных и все как всегда
+          наладится!{" "}
+        </p>
+      )}
     </div>
   );
 }
